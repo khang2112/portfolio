@@ -3,16 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV - Nguyễn Dương Khang</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>CV - Nguyễn Dương Khang | Software Engineering Intern</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            --primary-color: #2c3e50; /* Màu xanh đậm giống áo vest */
-            --secondary-color: #3498db; /* Màu xanh dương nhạt cho tiêu đề */
-            --bg-color: #f4f7f6;
-            --text-color: #333;
-            --sidebar-width: 300px;
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #0284c7;
+            --accent-soft: #e0f2fe;
+            --accent-hover: #0369a1;
+            --bg-page: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --sidebar-width: 330px;
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --shadow-page: 0 20px 50px rgba(15, 23, 42, 0.08);
         }
 
         * {
@@ -22,415 +34,1237 @@
         }
 
         body {
-            font-family: 'Roboto', sans-serif;
-            background-color: #eef1f5;
-            color: var(--text-color);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
             line-height: 1.6;
+            padding: 32px 16px;
             display: flex;
-            justify-content: center;
-            padding: 40px 0;
+            flex-direction: column;
+            align-items: center;
         }
 
+        /* Thanh công cụ nổi phía trên */
+        .action-bar {
+            width: 100%;
+            max-width: 980px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .action-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Nút chuyển ngôn ngữ VI / EN */
+        .lang-switch {
+            display: inline-flex;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 3px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .lang-btn:not(.active):hover {
+            color: var(--primary);
+            background: var(--bg-subtle);
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--primary);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+            text-decoration: none;
+        }
+
+        .btn-action:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .btn-action.primary {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .btn-action.primary:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        /* Khung CV chính */
         .resume-container {
             display: flex;
-            background: white;
-            width: 900px;
-            max-width: 100%;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
-            border-radius: 8px;
+            width: 100%;
+            max-width: 980px;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
             overflow: hidden;
+            box-shadow: var(--shadow-page);
+            border: 1px solid var(--border-color);
         }
 
-        /* Cột bên trái (Sidebar) */
+        /* CỘT TRÁI (SIDEBAR) */
         .left-col {
             width: var(--sidebar-width);
-            background-color: #fff;
-            padding: 30px;
-            border-right: 1px solid #eee;
-            text-align: left;
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            padding: 36px 26px;
+            flex-shrink: 0;
         }
 
-        .profile-img-container {
+        .profile-header {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 28px;
+        }
+
+        .profile-img-wrap {
+            position: relative;
+            width: 148px;
+            height: 148px;
+            margin: 0 auto 18px;
         }
 
         .profile-img {
-            width: 150px;
-            height: 150px;
+            width: 100%;
+            height: 100%;
             border-radius: 50%;
             object-fit: cover;
-            border: 5px solid var(--secondary-color);
+            object-position: center top;
+            border: 4px solid #38bdf8;
+            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
         }
 
-        .job-title {
-            background-color: #e3f2fd;
-            color: var(--primary-color);
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-weight: bold;
-            display: inline-block;
-            margin-bottom: 15px;
-            font-size: 0.9em;
-            text-align: center;
-            width: 100%;
+        .profile-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 28px rgba(56, 189, 248, 0.5);
         }
 
         .name {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 800;
-            color: var(--secondary-color);
+            color: #ffffff;
             text-transform: uppercase;
-            text-align: center;
-            margin-bottom: 30px;
-            line-height: 1.2;
-        }
-
-        .section-title {
-            font-size: 18px;
-            color: var(--secondary-color);
-            border-bottom: 2px solid #eee;
-            padding-bottom: 5px;
-            margin-bottom: 15px;
-            margin-top: 30px;
-            display: flex;
-            align-items: center;
-        }
-        
-        .section-title i {
-            margin-right: 10px;
-        }
-
-        .contact-info p, .skills ul li, .cert-info {
-            font-size: 14px;
+            letter-spacing: 0.5px;
+            line-height: 1.25;
             margin-bottom: 10px;
+        }
+
+        .job-title {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.16);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .sidebar-section {
+            margin-top: 26px;
+        }
+
+        .sidebar-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #38bdf8;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+            padding-bottom: 8px;
+            margin-bottom: 14px;
             display: flex;
             align-items: center;
-            color: #555;
+            gap: 8px;
         }
 
-        .contact-info i {
-            width: 25px;
-            color: var(--secondary-color);
-        }
-
-        .skills ul {
+        .contact-list {
             list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
         }
 
-        .skills ul li {
-            background: #f8f9fa;
-            padding: 8px;
-            margin-bottom: 5px;
-            border-radius: 4px;
+        .contact-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
             font-size: 13px;
+            color: #cbd5e1;
+            word-break: break-word;
+            transition: transform 0.2s ease, color 0.2s ease;
         }
 
-        /* Cột bên phải (Nội dung chính) */
+        .contact-list li:hover {
+            color: #ffffff;
+            transform: translateX(3px);
+        }
+
+        .contact-list i {
+            width: 18px;
+            text-align: center;
+            color: #38bdf8;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .contact-link {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .contact-link:hover {
+            color: #7dd3fc;
+            text-decoration: underline;
+        }
+
+        /* Chứng chỉ & Danh hiệu */
+        .cert-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .cert-item {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 8px;
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cert-item:hover {
+            background: rgba(56, 189, 248, 0.14);
+            border-color: rgba(56, 189, 248, 0.45);
+            transform: translateX(3px);
+        }
+
+        .cert-text strong {
+            display: block;
+            font-size: 13px;
+            color: #f8fafc;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .cert-text span {
+            display: block;
+            font-size: 11.5px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        .cert-item .view-icon {
+            color: #38bdf8;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        /* Nhóm kỹ năng */
+        .skill-group {
+            margin-bottom: 14px;
+        }
+
+        .skill-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .skill-group-label {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 7px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            transition: all 0.2s ease;
+        }
+
+        .skill-tag:hover {
+            background: #0284c7;
+            color: #ffffff;
+            border-color: #38bdf8;
+            transform: translateY(-1px);
+        }
+
+        /* CỘT PHẢI (NỘI DUNG CHÍNH) */
         .right-col {
             flex: 1;
-            padding: 40px;
-            background-color: #fff;
+            padding: 36px 38px;
+            background: var(--bg-card);
         }
 
-        .content-box {
-            background-color: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 30px;
+        .main-section {
+            margin-bottom: 28px;
         }
 
-        .content-box h3 {
-            color: var(--secondary-color);
-            margin-bottom: 15px;
-            font-size: 20px;
+        .main-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-heading {
             display: flex;
             align-items: center;
+            gap: 10px;
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+            border-bottom: 2px solid var(--border-color);
+            position: relative;
         }
 
-        .content-box h3 i {
-            margin-right: 10px;
+        .section-heading::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 56px;
+            height: 2px;
+            background: var(--accent);
         }
 
-        .content-text {
-            font-size: 15px;
-            color: #444;
+        .section-heading i {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .summary-box {
+            background: var(--bg-subtle);
+            border-left: 4px solid var(--accent);
+            padding: 16px 18px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            font-size: 14px;
+            color: var(--text-main);
             text-align: justify;
         }
-        
-        .school-name {
-            font-weight: bold;
-            color: var(--primary-color);
-            display: block;
-            margin-top: 5px;
+
+        .summary-box p + p {
+            margin-top: 8px;
         }
 
-        .time-period {
-            font-style: italic;
-            font-size: 0.9em;
-            color: #777;
-            margin-top: 5px;
-            display: block;
+        /* Học vấn & Dự án */
+        .timeline-item {
+            padding: 15px 17px;
+            border-radius: var(--radius-md);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            margin-bottom: 12px;
+            transition: all 0.25s ease;
         }
 
-        /* Responsive cho điện thoại */
-        @media (max-width: 768px) {
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item:hover {
+            border-color: #bae6fd;
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .item-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .item-badges {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .item-badge {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 2px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .gpa-badge {
+            font-size: 12px;
+            font-weight: 700;
+            color: #065f46;
+            background: #d1fae5;
+            border: 1px solid #a7f3d0;
+            padding: 2px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .item-subtitle {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .item-list {
+            margin-left: 18px;
+            font-size: 13.5px;
+            color: var(--text-main);
+        }
+
+        .item-list li {
+            margin-bottom: 4px;
+        }
+
+        .item-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Thanh footer của từng dự án: Tech Stack + Link Demo/GitHub */
+        .project-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 11px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tech-pill {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #0369a1;
+            background: #e0f2fe;
+            padding: 2px 9px;
+            border-radius: 5px;
+        }
+
+        .project-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .proj-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary);
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .proj-link:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .proj-link.demo {
+            color: var(--accent);
+            border-color: #bae6fd;
+            background: #f0f9ff;
+        }
+
+        .proj-link.demo:hover {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        /* Modal xem ảnh chứng chỉ */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(4px);
+            padding: 24px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 90vw;
+            max-height: 80vh;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+            animation: zoomIn 0.25s ease;
+            background: #fff;
+        }
+
+        .modal-caption {
+            margin-top: 14px;
+            color: #f8fafc;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            max-width: 720px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 18px;
+            right: 28px;
+            color: #f8fafc;
+            font-size: 36px;
+            font-weight: 700;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .modal-close:hover {
+            color: #38bdf8;
+            transform: scale(1.1);
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 820px) {
+            body {
+                padding: 0;
+            }
+            .action-bar {
+                padding: 12px 16px 0;
+                margin-bottom: 10px;
+            }
             .resume-container {
                 flex-direction: column;
-                width: 100%;
-                margin: 0;
                 border-radius: 0;
+                border: none;
             }
-            .left-col, .right-col {
+            .left-col {
                 width: 100%;
-                padding: 20px;
+                padding: 28px 22px;
+            }
+            .right-col {
+                padding: 26px 22px;
             }
         }
-                /* --- BẮT ĐẦU PHẦN CODE HIỆU ỨNG MỚI THÊM --- */
 
-        /* 1. Hiệu ứng phóng to và xoay nhẹ ảnh đại diện */
-        .profile-img {
-            transition: all 0.5s ease; /* Tạo độ mượt khi chuyển động */
+        /* Chế độ in / xuất PDF */
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .action-bar, .modal, .view-icon {
+                display: none !important;
+            }
+            .resume-container {
+                box-shadow: none;
+                border: none;
+                border-radius: 0;
+                max-width: 100%;
+            }
+            .left-col {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .gpa-badge, .item-badge, .tech-pill {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .timeline-item, .summary-box {
+                break-inside: avoid;
+            }
         }
-        .profile-img:hover {
-            transform: scale(1.1) rotate(5deg); /* Phóng to 1.1 lần và xoay 5 độ */
-            border-color: #1a1717; /* Đổi viền sang màu đỏ cam */
-            cursor: pointer;
-            box-shadow: 0 0 15px rgba(52, 152, 219, 0.5); /* Phát sáng nhẹ */
-        }
-
-        /* 2. Hiệu ứng cho các thẻ Kỹ năng (Skills) - Đổi màu khi chạm vào */
-        .skills ul li {
-            transition: all 0.3s ease;
-            cursor: default;
-        }
-        .skills ul li:hover {
-            background-color: var(--secondary-color); /* Nền đổi thành màu xanh chủ đạo */
-            color: white; /* Chữ đổi thành màu trắng */
-            transform: translateX(10px); /* Dịch chuyển sang phải 1 chút */
-            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
-        }
-
-        /* 3. Hiệu ứng nổi 3D cho các khung nội dung (Kinh nghiệm, Học vấn...) */
-        .content-box {
-            transition: all 0.3s ease;
-        }
-        .content-box:hover {
-            transform: translateY(-5px); /* Nhấc khung lên trên 5px */
-            box-shadow: 0 15px 30px rgba(0,0,0,0.15); /* Đổ bóng đậm hơn tạo cảm giác nổi */
-            border-left: 5px solid var(--secondary-color); /* Thêm viền trái tạo điểm nhấn */
-        }
-
-        /* 4. Hiệu ứng cho icon liên hệ */
-        .contact-info p {
-            transition: 0.3s;
-            cursor: pointer;
-        }
-        .contact-info p:hover {
-            color: var(--secondary-color);
-            transform: translateX(5px);
-        }
-        .contact-info p:hover i {
-            transform: scale(1.3); /* Phóng to icon */
-        }
-        
-        /* --- KẾT THÚC PHẦN CODE HIỆU ỨNG --- */
-        /* Code chỉnh link email và số điện thoại */
-.contact-link {
-    text-decoration: none; /* Bỏ gạch chân mặc định */
-    color: inherit; /* Lấy màu chữ giống như văn bản xung quanh */
-    transition: 0.3s;
-}
-
-.contact-link:hover {
-    color: var(--secondary-color); /* Đổi màu xanh khi di chuột vào */
-    text-decoration: underline; /* Hiện gạch chân khi di chuột */
-}
     </style>
 </head>
 <body>
 
+    <div class="action-bar">
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+            <button type="button" class="lang-btn active" id="btn-vi" onclick="setLanguage('vi')">Tiếng Việt</button>
+            <button type="button" class="lang-btn" id="btn-en" onclick="setLanguage('en')">English</button>
+        </div>
+        <div class="action-group">
+            <a href="https://github.com/khang2112" target="_blank" class="btn-action">
+                <i class="fab fa-github"></i> GitHub Profile
+            </a>
+            <button type="button" class="btn-action primary" onclick="window.print()">
+                <i class="fas fa-file-pdf"></i>
+                <span data-i18n="btn_print">In / Lưu PDF</span>
+            </button>
+        </div>
+    </div>
+
     <div class="resume-container">
-        <div class="left-col">
-            <div class="profile-img-container">
-                <img src="cv.jpg" alt="Nguyen Duong Khang" class="profile-img">
-            </div>
-            
-            <div class="job-title">Intern IT</div>
-            <h1 class="name">Nguyễn Dương Khang</h1>
-
-            <div class="section-title">
-                <i class="fas fa-address-book"></i> Thông Tin Liên Hệ
-            </div>
-            <div class="contact-info">
-                <p><i class="far fa-calendar-alt"></i> 21/12/2006</p>
-                <p>
-    <i class="far fa-envelope"></i> 
-    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=nguyenduongkhang.work@gmail.com" target="_blank" class="contact-link">nguyenduongkhang.work@gmail.com</a>
-                </p>
-                <p>
-    <i class="fab fa-facebook"></i> 
-    <a href="https://facebook.com/kzoro.206" target="_blank" class="contact-link">facebook.com/kzoro.206</a>
-                </p>
-                <p>
-    <i class="fas fa-mobile-alt"></i> 
-    <a href="tel:0838116815" class="contact-link">0838116815</a>
-                </p>
-                <p><i class="fas fa-map-marker-alt"></i> Quận Gò Vấp, TPHCM</p>
+        <!-- CỘT TRÁI -->
+        <aside class="left-col">
+            <div class="profile-header">
+                <div class="profile-img-wrap">
+                    <img src="cv.jpg" alt="Nguyễn Dương Khang" class="profile-img">
+                </div>
+                <h1 class="name" data-i18n="full_name">Nguyễn Dương Khang</h1>
+                <div class="job-title" data-i18n="job_title">Software Engineering Intern</div>
             </div>
 
-            <div class="section-title">
-                <i class="fas fa-certificate"></i> Chứng Chỉ
-            </div>
-            
-            <div class="cert-info clickable" onclick="openModal('chung-chi-b1.jpg')">
-                B1 Vstep <i class="fas fa-eye" style="margin-left: 8px; font-size: 12px; color: var(--secondary-color);"></i>
-            </div>
-            <div class="cert-info clickable" onclick="openModal('thanh-nien-tien-tien.jpg')">
-                Thanh Niên Tiên Tiến <i class="fas fa-eye" style="margin-left: 8px; font-size: 12px; color: var(--secondary-color);"></i>
-            </div>
-
-            <div class="section-title">
-                <i class="fas fa-tools"></i> Các Kỹ Năng
-            </div>
-            <div class="skills">
-                <ul>
-                    <li>CANVA</li>
-                    <li>WORD</li>
-                    <li>EXCEL</li>
-                    <li>Giao tiếp trước đám đông</li>
-                    <li>Thích nghi với môi trường mới</li>
-                    <li>Thuyết trình</li>
-                    <li>Xem tarot</li>
-                    <li>Content Creator KOC</li>
+            <!-- Thông tin liên hệ -->
+            <div class="sidebar-section">
+                <div class="sidebar-title">
+                    <i class="fas fa-address-card"></i>
+                    <span data-i18n="sec_contact">Thông tin liên hệ</span>
+                </div>
+                <ul class="contact-list">
+                    <li>
+                        <i class="far fa-calendar-alt"></i>
+                        <span>21/12/2006</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:0838116815" class="contact-link">0838 116 815</a>
+                    </li>
+                    <li>
+                        <i class="far fa-envelope"></i>
+                        <a href="mailto:nguyenduongkhang.work@gmail.com" class="contact-link">nguyenduongkhang.work@gmail.com</a>
+                    </li>
+                    <li>
+                        <i class="fab fa-github"></i>
+                        <a href="https://github.com/khang2112" target="_blank" class="contact-link">github.com/khang2112</a>
+                    </li>
+                    <li>
+                        <i class="fab fa-facebook"></i>
+                        <a href="https://facebook.com/kzoro.206" target="_blank" class="contact-link">facebook.com/kzoro.206</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-i18n="location">Quận Gò Vấp, TP. Hồ Chí Minh</span>
+                    </li>
                 </ul>
             </div>
-        </div>
 
-        <div class="right-col">
-            
-            <div class="content-box">
-                <h3><i class="fas fa-bullseye"></i> Mục Tiêu Nghề Nghiệp</h3>
-                <div class="content-text">
-                    <p>- Hiện nay em đang là sinh viên năm nhất chuyên ngành Kỹ thuật phần mềm - Trường Đại học Công nghiệp Thành phố Hồ Chí Minh. Em mong muốn mình có thể học tập nhiều hơn từ cuộc sống và nhận được nhiều lời chỉ bảo của những anh chị có chuyên môn.</p>
-                    <br>
-                    <p>- Về thời gian lâu dài em hy vọng mình có thể tìm kiếm được một công việc phù hợp và nâng cao được giá trị bản thân và giúp đỡ cho gia đình, xã hội cũng như chính bản thân của mình.</p>
+            <!-- Chứng chỉ & Giải thưởng -->
+            <div class="sidebar-section">
+                <div class="sidebar-title">
+                    <i class="fas fa-award"></i>
+                    <span data-i18n="sec_certs">Chứng chỉ &amp; Giải thưởng</span>
+                </div>
+                <div class="cert-list">
+                    <div class="cert-item" onclick="openCertModal('top28.png', 'cap_top28')">
+                        <div class="cert-text">
+                            <strong data-i18n="cert_top28_title">Top 28 Bán kết INNOGREENLIFE 2025–2026</strong>
+                            <span data-i18n="cert_top28_sub">Cuộc thi Khởi nghiệp ĐMST lần 5 – IUH</span>
+                        </div>
+                        <i class="fas fa-eye view-icon" title="Xem chứng nhận"></i>
+                    </div>
+
+                    <div class="cert-item" onclick="openCertModal('sparkupkk.png', 'cap_sparkup')">
+                        <div class="cert-text">
+                            <strong data-i18n="cert_sparkup_title">Giải Khuyến khích – Spark Up Season 2</strong>
+                            <span data-i18n="cert_sparkup_sub">Cuộc thi Khởi nghiệp ĐMST – Khoa TM-DL, IUH (2026)</span>
+                        </div>
+                        <i class="fas fa-eye view-icon" title="Xem giải thưởng"></i>
+                    </div>
+
+                    <div class="cert-item" onclick="openCertModal('SV5T_2025_2026.png', 'cap_sv5t')">
+                        <div class="cert-text">
+                            <strong data-i18n="cert_sv5t_title">Sinh viên 5 tốt năm 2026</strong>
+                            <span data-i18n="cert_sv5t_sub">Hội Sinh viên ĐH Công nghiệp TP.HCM</span>
+                        </div>
+                        <i class="fas fa-eye view-icon" title="Xem chứng nhận"></i>
+                    </div>
+
+                    <div class="cert-item" onclick="openCertModal('TNTTLTLB2026.png', 'cap_tntt26')">
+                        <div class="cert-text">
+                            <strong data-i18n="cert_tntt26_title">Thanh niên tiên tiến làm theo lời Bác 2026</strong>
+                            <span data-i18n="cert_tntt26_sub">Đoàn Trường ĐH Công nghiệp TP.HCM</span>
+                        </div>
+                        <i class="fas fa-eye view-icon" title="Xem chứng nhận"></i>
+                    </div>
+
+                    <div class="cert-item" onclick="openCertModal('thanh-nien-tien-tien.jpg', 'cap_tntt25')">
+                        <div class="cert-text">
+                            <strong data-i18n="cert_tntt25_title">Thanh niên tiên tiến làm theo lời Bác 2025</strong>
+                            <span data-i18n="cert_tntt25_sub">Đoàn Trường ĐH Công nghiệp TP.HCM</span>
+                        </div>
+                        <i class="fas fa-eye view-icon" title="Xem chứng nhận"></i>
+                    </div>
+
+                    <div class="cert-item" onclick="openCertModal('chung-chi-b1.jpg', 'cap_b1')">
+                        <div class="cert-text">
+                            <strong data-i18n="cert_b1_title">Tiếng Anh B1 VSTEP (5.5/10)</strong>
+                            <span data-i18n="cert_b1_sub">ĐH Kinh tế - Tài chính TP.HCM (05/2025)</span>
+                        </div>
+                        <i class="fas fa-eye view-icon" title="Xem chứng chỉ"></i>
+                    </div>
                 </div>
             </div>
 
-            <div class="content-box">
-                <h3><i class="fas fa-graduation-cap"></i> Học Vấn</h3>
-                <div class="content-text">
-                    <p style="font-weight: bold; font-size: 1.1em;">Ngành Công nghệ thông tin/ Chuyên ngành Kỹ thuật phần mềm</p>
-                    <span class="school-name">Trường Đại học Công nghiệp Thành phố Hồ Chí Minh</span>
-                    <span class="time-period">Hiện tại em là sinh viên năm hai niên khóa 2024-2029.</span>
+            <!-- Kỹ năng -->
+            <div class="sidebar-section">
+                <div class="sidebar-title">
+                    <i class="fas fa-code"></i>
+                    <span data-i18n="sec_skills">Kỹ năng chuyên môn</span>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-group-label" data-i18n="sk_lang">Ngôn ngữ lập trình</div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">SQL</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-group-label" data-i18n="sk_web">Web &amp; Frameworks</div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">HTML5 / CSS3</span>
+                        <span class="skill-tag">Bootstrap 5</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">FastAPI</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-group-label" data-i18n="sk_db">CSDL &amp; Công cụ</div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">SQL Server</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">Git / GitHub</span>
+                        <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">Visual Paradigm</span>
+                        <span class="skill-tag">Canva</span>
+                        <span class="skill-tag">MS Office</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-group-label" data-i18n="sk_foreign">Ngoại ngữ</div>
+                    <div class="skill-tags">
+                        <span class="skill-tag" data-i18n="sk_en">Tiếng Anh (B1 VSTEP)</span>
+                        <span class="skill-tag" data-i18n="sk_jp">Tiếng Nhật (Mục tiêu JLPT N3)</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-group-label" data-i18n="sk_soft">Kỹ năng mềm</div>
+                    <div class="skill-tags">
+                        <span class="skill-tag" data-i18n="sk_lead">Lãnh đạo nhóm</span>
+                        <span class="skill-tag" data-i18n="sk_pres">Thuyết trình</span>
+                        <span class="skill-tag" data-i18n="sk_comm">Giao tiếp</span>
+                        <span class="skill-tag" data-i18n="sk_adapt">Thích nghi nhanh</span>
+                        <span class="skill-tag">Content Creator / KOC</span>
+                    </div>
                 </div>
             </div>
+        </aside>
 
-            <div class="content-box">
-                <h3><i class="fas fa-user"></i> Đôi Nét Về Bản Thân</h3>
-                <div class="content-text">
-                    <p>Em là một người không ngại khó khăn, có khả năng chịu được áp lực, biết lắng nghe.</p>
-                    <br>
-                    <p>Bản thân em luôn cố gắng học hỏi những điều mới để hoàn thiện qua từng ngày.</p>
+        <!-- CỘT PHẢI -->
+        <main class="right-col">
+            <!-- Mục tiêu nghề nghiệp -->
+            <section class="main-section">
+                <h2 class="section-heading">
+                    <i class="fas fa-bullseye"></i>
+                    <span data-i18n="sec_obj">Mục tiêu nghề nghiệp</span>
+                </h2>
+                <div class="summary-box">
+                    <p data-i18n-html="obj_p1">Sinh viên năm 3 chuyên ngành <strong>Kỹ thuật phần mềm</strong> tại Trường Đại học Công nghiệp TP.HCM với nền tảng vững chắc về lập trình Java, phát triển Web và thiết kế cơ sở dữ liệu. Mong muốn tìm kiếm vị trí <strong>Thực tập sinh CNTT (Software Engineering Intern)</strong> để áp dụng kiến thức vào các dự án thực tế, rèn luyện quy trình phát triển phần mềm chuyên nghiệp và học hỏi từ đội ngũ kỹ sư giàu kinh nghiệm.</p>
+                    <p data-i18n-html="obj_p2">Định hướng dài hạn phát triển trở thành <strong>Kỹ sư Cầu nối (Bridge Software Engineer)</strong> kết hợp giữa chuyên môn công nghệ thông tin và năng lực tiếng Nhật.</p>
                 </div>
-            </div>
+            </section>
 
-        </div>
+            <!-- Học vấn -->
+            <section class="main-section">
+                <h2 class="section-heading">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span data-i18n="sec_edu">Học vấn</span>
+                </h2>
+                <div class="timeline-item">
+                    <div class="item-header">
+                        <div class="item-title" data-i18n="edu_school">Trường Đại học Công nghiệp TP. Hồ Chí Minh (IUH)</div>
+                        <div class="item-badges">
+                            <!-- CẬP NHẬT ĐIỂM GPA THỰC TẾ CỦA BẠN TẠI ĐÂY -->
+                            <span class="gpa-badge">GPA: 3.x / 4.0</span>
+                            <span class="item-badge">2024 – 2029</span>
+                        </div>
+                    </div>
+                    <div class="item-subtitle" data-i18n="edu_major">Kỹ sư Công nghệ thông tin – Chuyên ngành Kỹ thuật phần mềm (Sinh viên năm 3)</div>
+                    <ul class="item-list">
+                        <li data-i18n-html="edu_b1">Đảm nhiệm vai trò <strong>Lớp trưởng lớp DHKTPM20A</strong> từ năm nhất đến nay.</li>
+                        <li data-i18n-html="edu_b2">Đạt danh hiệu <strong>Sinh viên 5 tốt cấp Trường năm 2026</strong> và <strong>Thanh niên tiên tiến làm theo lời Bác</strong> 2 năm liên tiếp (2025, 2026).</li>
+                        <li data-i18n-html="edu_b3">Thành tích khởi nghiệp – đổi mới sáng tạo: <strong>Top 28 Bán kết INNOGREENLIFE 2025–2026</strong> (IUH) &amp; <strong>Giải Khuyến khích Spark Up Season 2</strong> (Khoa Thương mại - Du lịch, IUH).</li>
+                        <li data-i18n-html="edu_b4">Hoàn thành bài đánh giá năng lực trực tuyến <strong>FPT Talent Assessment</strong> (FPT Software).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Dự án nổi bật -->
+            <section class="main-section">
+                <h2 class="section-heading">
+                    <i class="fas fa-laptop-code"></i>
+                    <span data-i18n="sec_proj">Dự án nổi bật</span>
+                </h2>
+
+                <!-- Dự án 1 -->
+                <div class="timeline-item">
+                    <div class="item-header">
+                        <div class="item-title" data-i18n="p1_title">TiTi-Pet – Hệ thống Quản lý Cửa hàng Thú cưng &amp; Spa</div>
+                        <span class="item-badge">09/2026 – 12/2026</span>
+                    </div>
+                    <div class="item-subtitle" data-i18n="p1_role">Vai trò: Phát triển ứng dụng &amp; Thiết kế giao diện</div>
+                    <ul class="item-list">
+                        <li data-i18n="p1_b1">Xây dựng ứng dụng desktop quản lý bán hàng, dịch vụ spa thú cưng, quản lý ca làm việc, quét mã vạch và in hóa đơn tự động.</li>
+                        <li data-i18n="p1_b2">Thiết kế nguyên mẫu giao diện người dùng (UI Prototype) trên Figma và mô hình hóa cơ sở dữ liệu quan hệ trên SQL Server.</li>
+                    </ul>
+                    <div class="project-footer">
+                        <div class="tech-stack">
+                            <span class="tech-pill">Java Swing</span>
+                            <span class="tech-pill">SQL Server</span>
+                            <span class="tech-pill">Figma</span>
+                            <span class="tech-pill">GitHub</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/khang2112?tab=repositories" target="_blank" class="proj-link">
+                                <i class="fab fa-github"></i> <span data-i18n="lbl_source">Mã nguồn</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dự án 2 -->
+                <div class="timeline-item">
+                    <div class="item-header">
+                        <div class="item-title" data-i18n="p2_title">GREENCOLOR AI – Nền tảng B2B SaaS Thời trang AI</div>
+                        <span class="item-badge">2025 – 2026</span>
+                    </div>
+                    <div class="item-subtitle" data-i18n="p2_role">Vai trò: Trưởng nhóm dự án • Top 28 Bán kết INNOGREENLIFE 2025–2026 (IUH)</div>
+                    <ul class="item-list">
+                        <li data-i18n="p2_b1">Điều phối nhóm xây dựng giải pháp AI xác định màu sắc cá nhân (Personal Color Analysis) tích hợp tính năng thử trang phục ảo (Virtual Try-on).</li>
+                        <li data-i18n-html="p2_b2">Đạt thành tích <strong>Top 28 dự án xuất sắc vào vòng Bán kết</strong> Cuộc thi Đổi mới sáng tạo Khởi nghiệp lần 5 “INNOGREENLIFE 2025–2026” tại ĐH Công nghiệp TP.HCM.</li>
+                        <li data-i18n="p2_b3">Chịu trách nhiệm phân tích bài toán, lập lộ trình MVP và thuyết trình gọi ý tưởng trước hội đồng giám khảo.</li>
+                    </ul>
+                    <div class="project-footer">
+                        <div class="tech-stack">
+                            <span class="tech-pill">Team Leadership</span>
+                            <span class="tech-pill">Product Planning</span>
+                            <span class="tech-pill">AI / Fashion-Tech</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="javascript:void(0)" onclick="openCertModal('top28.png', 'cap_top28')" class="proj-link demo">
+                                <i class="fas fa-award"></i> <span data-i18n="lbl_cert">Chứng nhận</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dự án 3 -->
+                <div class="timeline-item">
+                    <div class="item-header">
+                        <div class="item-title" data-i18n="p3_title">Kzoro Studio – Nền tảng Web Tích hợp AI &amp; Quản trị Nội dung</div>
+                        <span class="item-badge">12/2026</span>
+                    </div>
+                    <div class="item-subtitle" data-i18n="p3_role">Vai trò: Full-stack Developer (Personal Project)</div>
+                    <ul class="item-list">
+                        <li data-i18n="p3_b1">Phát triển ứng dụng web full-stack với backend FastAPI, cơ sở dữ liệu SQLite và giao diện quản trị nội dung (CMS) kết hợp tích hợp Gemini API.</li>
+                        <li data-i18n="p3_b2">Triển khai thực tế trên Render và viết kiểm thử tự động (automated tests) cho các module xử lý logic cốt lõi.</li>
+                    </ul>
+                    <div class="project-footer">
+                        <div class="tech-stack">
+                            <span class="tech-pill">FastAPI</span>
+                            <span class="tech-pill">Python</span>
+                            <span class="tech-pill">SQLite</span>
+                            <span class="tech-pill">JavaScript</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://kzoro-huyenhoc-studio.onrender.com/#home" target="_blank" class="proj-link demo">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                            <a href="https://github.com/khang2112/Kzoro_HuyenHocProject" target="_blank" class="proj-link">
+                                <i class="fab fa-github"></i> <span data-i18n="lbl_source">Mã nguồn</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dự án 4 -->
+                <div class="timeline-item">
+                    <div class="item-header">
+                        <div class="item-title" data-i18n="p4_title">Kho Tiện Ích | Kzoro &amp; Tiện ích Sinh viên IUH</div>
+                        <span class="item-badge">05/2026 – 12/2026</span>
+                    </div>
+                    <div class="item-subtitle" data-i18n="p4_role">Vai trò: Lập trình viên độc lập (Personal Project)</div>
+                    <ul class="item-list">
+                        <li data-i18n="p4_b1">Phát triển bộ công cụ web tiện ích cho sinh viên: tính điểm GPA, lập kế hoạch học tập, đồng hồ Pomodoro, tạo mã QR và tạo CV.</li>
+                        <li data-i18n="p4_b2">Xây dựng tiện ích mở rộng Chrome (Manifest V3) hỗ trợ trích xuất chương trình khung từ cổng thông tin sinh viên IUH để tính tín chỉ và học phí.</li>
+                    </ul>
+                    <div class="project-footer">
+                        <div class="tech-stack">
+                            <span class="tech-pill">HTML5 / CSS3</span>
+                            <span class="tech-pill">JavaScript</span>
+                            <span class="tech-pill">Chrome Extension MV3</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/khang2112?tab=repositories" target="_blank" class="proj-link">
+                                <i class="fab fa-github"></i> <span data-i18n="lbl_source">Mã nguồn</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hoạt động & Kinh nghiệm -->
+            <section class="main-section">
+                <h2 class="section-heading">
+                    <i class="fas fa-users"></i>
+                    <span data-i18n="sec_act">Hoạt động &amp; Kinh nghiệm khác</span>
+                </h2>
+
+                <div class="timeline-item">
+                    <div class="item-header">
+                        <div class="item-title" data-i18n="act1_title">Lớp trưởng lớp DHKTPM20A &amp; Hoạt động Đoàn – Hội</div>
+                        <span class="item-badge" data-i18n="act1_time">2024 – Nay</span>
+                    </div>
+                    <div class="item-subtitle" data-i18n="act1_sub">Khoa Công nghệ Thông tin – Trường ĐH Công nghiệp TP.HCM</div>
+                    <ul class="item-list">
+                        <li data-i18n="act1_b1">Điều phối thông tin học vụ, gắn kết sinh viên trong lớp và phối hợp tổ chức các hoạt động phong trào của Khoa/Trường.</li>
+                        <li data-i18n-html="act1_b2">Tham gia tình nguyện viên chiến dịch <strong>&ldquo;Tiếp Sức Đến Trường 2026&rdquo;</strong>, hỗ trợ tân sinh viên làm thủ tục nhập học và định hướng.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="item-header">
+                        <div class="item-title" data-i18n="act2_title">Content Creator / KOC (TikTok Shop &amp; Shopee)</div>
+                        <span class="item-badge" data-i18n="act2_time">2025 – Nay</span>
+                    </div>
+                    <div class="item-subtitle" data-i18n="act2_sub">Sáng tạo nội dung số &amp; Tiếp thị liên kết</div>
+                    <ul class="item-list">
+                        <li data-i18n="act2_b1">Lên ý tưởng kịch bản, quay dựng video ngắn và xây dựng nội dung truyền thông sản phẩm, rèn luyện kỹ năng thuyết trình trước ống kính và nắm bắt xu hướng thị trường.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
     </div>
-<div id="imageModal" class="modal">
-        <span class="close" onclick="closeModal()">&times;</span>
-        <img class="modal-content" id="imgDisplay">
-        <div id="caption"></div>
+
+    <!-- Modal xem chứng chỉ -->
+    <div id="imageModal" class="modal" onclick="handleBackdropClick(event)">
+        <span class="modal-close" onclick="closeModal()" aria-label="Close">&times;</span>
+        <img class="modal-content" id="imgDisplay" alt="Certificate">
+        <div class="modal-caption" id="imgCaption"></div>
     </div>
-
-    <style>
-        /* CSS cho phần chứng chỉ bấm được */
-        .clickable {
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        .clickable:hover {
-            color: var(--secondary-color);
-            font-weight: bold;
-        }
-
-        /* CSS cho cái khung cửa sổ (Mặc định là ẩn) */
-        .modal {
-            display: none; 
-            position: fixed; 
-            z-index: 1000; /* Nằm đè lên tất cả */
-            padding-top: 60px; 
-            left: 0;
-            top: 0;
-            width: 100%; 
-            height: 100%; 
-            overflow: auto; 
-            background-color: rgb(0,0,0); 
-            background-color: rgba(0,0,0,0.8); /* Màu đen mờ */
-        }
-
-        /* Ảnh bên trong khung */
-        .modal-content {
-            margin: auto;
-            display: block;
-            width: 80%;
-            max-width: 700px; /* Không cho ảnh to quá */
-            border-radius: 5px;
-            box-shadow: 0 0 20px rgba(255,255,255,0.2);
-            animation-name: zoom;
-            animation-duration: 0.4s;
-        }
-
-        /* Hiệu ứng phóng to khi hiện ra */
-        @keyframes zoom {
-            from {transform:scale(0)} 
-            to {transform:scale(1)}
-        }
-
-        /* Nút đóng (dấu X) */
-        .close {
-            position: absolute;
-            top: 15px;
-            right: 35px;
-            color: #f1f1f1;
-            font-size: 40px;
-            font-weight: bold;
-            transition: 0.3s;
-            cursor: pointer;
-        }
-
-        .close:hover,
-        .close:focus {
-            color: #bbb;
-            text-decoration: none;
-            cursor: pointer;
-        }
-    </style>
 
     <script>
-        // Hàm mở cửa sổ
-        function openModal(imageSrc) {
-            var modal = document.getElementById("imageModal");
-            var modalImg = document.getElementById("imgDisplay");
-            
-            modal.style.display = "block"; // Hiện khung lên
-            modalImg.src = imageSrc; // Gán đường dẫn ảnh vào
+        let currentLang = "vi";
+
+        const translations = {
+            vi: {
+                page_title: "CV - Nguyễn Dương Khang | Software Engineering Intern",
+                btn_print: "In / Lưu PDF",
+                full_name: "Nguyễn Dương Khang",
+                job_title: "Software Engineering Intern",
+                sec_contact: "Thông tin liên hệ",
+                location: "Quận Gò Vấp, TP. Hồ Chí Minh",
+                sec_certs: "Chứng chỉ & Giải thưởng",
+                cert_top28_title: "Top 28 Bán kết INNOGREENLIFE 2025–2026",
+                cert_top28_sub: "Cuộc thi Khởi nghiệp ĐMST lần 5 – IUH",
+                cert_sparkup_title: "Giải Khuyến khích – Spark Up Season 2",
+                cert_sparkup_sub: "Cuộc thi Khởi nghiệp ĐMST – Khoa TM-DL, IUH (2026)",
+                cert_sv5t_title: "Sinh viên 5 tốt năm 2026",
+                cert_sv5t_sub: "Hội Sinh viên ĐH Công nghiệp TP.HCM",
+                cert_tntt26_title: "Thanh niên tiên tiến làm theo lời Bác 2026",
+                cert_tntt26_sub: "Đoàn Trường ĐH Công nghiệp TP.HCM",
+                cert_tntt25_title: "Thanh niên tiên tiến làm theo lời Bác 2025",
+                cert_tntt25_sub: "Đoàn Trường ĐH Công nghiệp TP.HCM",
+                cert_b1_title: "Tiếng Anh B1 VSTEP (5.5/10)",
+                cert_b1_sub: "ĐH Kinh tế - Tài chính TP.HCM (05/2025)",
+                cap_top28: "Top 28 dự án vòng Bán kết Cuộc thi Đổi mới sáng tạo Khởi nghiệp lần 5 – INNOGREENLIFE 2025–2026 (ĐH Công nghiệp TP.HCM, 05/2026)",
+                cap_sparkup: "Giải Khuyến khích Cuộc thi Khởi nghiệp – Đổi mới – Sáng tạo Spark Up Season 2 – Khoa Thương mại - Du lịch, IUH (2026)",
+                cap_sv5t: "Danh hiệu Sinh viên 5 tốt cấp Trường năm 2026 – ĐH Công nghiệp TP.HCM",
+                cap_tntt26: "Thanh niên tiên tiến làm theo lời Bác năm 2026 – ĐH Công nghiệp TP.HCM",
+                cap_tntt25: "Thanh niên tiên tiến làm theo lời Bác năm 2025 – ĐH Công nghiệp TP.HCM",
+                cap_b1: "Chứng chỉ Tiếng Anh B1 VSTEP (5.5/10) – ĐH Kinh tế - Tài chính TP.HCM (UEF), 05/2025",
+                sec_skills: "Kỹ năng chuyên môn",
+                sk_lang: "Ngôn ngữ lập trình",
+                sk_web: "Web & Frameworks",
+                sk_db: "CSDL & Công cụ",
+                sk_foreign: "Ngoại ngữ",
+                sk_en: "Tiếng Anh (B1 VSTEP)",
+                sk_jp: "Tiếng Nhật (Mục tiêu JLPT N3)",
+                sk_soft: "Kỹ năng mềm",
+                sk_lead: "Lãnh đạo nhóm",
+                sk_pres: "Thuyết trình",
+                sk_comm: "Giao tiếp",
+                sk_adapt: "Thích nghi nhanh",
+                sec_obj: "Mục tiêu nghề nghiệp",
+                obj_p1: "Sinh viên năm 3 chuyên ngành <strong>Kỹ thuật phần mềm</strong> tại Trường Đại học Công nghiệp TP.HCM với nền tảng vững chắc về lập trình Java, phát triển Web và thiết kế cơ sở dữ liệu. Mong muốn tìm kiếm vị trí <strong>Thực tập sinh CNTT (Software Engineering Intern)</strong> để áp dụng kiến thức vào các dự án thực tế, rèn luyện quy trình phát triển phần mềm chuyên nghiệp và học hỏi từ đội ngũ kỹ sư giàu kinh nghiệm.",
+                obj_p2: "Định hướng dài hạn phát triển trở thành <strong>Kỹ sư Cầu nối (Bridge Software Engineer)</strong> kết hợp giữa chuyên môn công nghệ thông tin và năng lực tiếng Nhật.",
+                sec_edu: "Học vấn",
+                edu_school: "Trường Đại học Công nghiệp TP. Hồ Chí Minh (IUH)",
+                edu_major: "Kỹ sư Công nghệ thông tin – Chuyên ngành Kỹ thuật phần mềm (Sinh viên năm 3)",
+                edu_b1: "Đảm nhiệm vai trò <strong>Lớp trưởng lớp DHKTPM20A</strong> từ năm nhất đến nay.",
+                edu_b2: "Đạt danh hiệu <strong>Sinh viên 5 tốt cấp Trường năm 2026</strong> và <strong>Thanh niên tiên tiến làm theo lời Bác</strong> 2 năm liên tiếp (2025, 2026).",
+                edu_b3: "Thành tích khởi nghiệp – đổi mới sáng tạo: <strong>Top 28 Bán kết INNOGREENLIFE 2025–2026</strong> (IUH) &amp; <strong>Giải Khuyến khích Spark Up Season 2</strong> (Khoa Thương mại - Du lịch, IUH).",
+                edu_b4: "Hoàn thành bài đánh giá năng lực trực tuyến <strong>FPT Talent Assessment</strong> (FPT Software).",
+                sec_proj: "Dự án nổi bật",
+                p1_title: "TiTi-Pet – Hệ thống Quản lý Cửa hàng Thú cưng & Spa",
+                p1_role: "Vai trò: Phát triển ứng dụng & Thiết kế giao diện",
+                p1_b1: "Xây dựng ứng dụng desktop quản lý bán hàng, dịch vụ spa thú cưng, quản lý ca làm việc, quét mã vạch và in hóa đơn tự động.",
+                p1_b2: "Thiết kế nguyên mẫu giao diện người dùng (UI Prototype) trên Figma và mô hình hóa cơ sở dữ liệu quan hệ trên SQL Server.",
+                p2_title: "GREENCOLOR AI – Nền tảng B2B SaaS Thời trang AI",
+                p2_role: "Vai trò: Trưởng nhóm dự án • Top 28 Bán kết INNOGREENLIFE 2025–2026 (IUH)",
+                p2_b1: "Điều phối nhóm xây dựng giải pháp AI xác định màu sắc cá nhân (Personal Color Analysis) tích hợp tính năng thử trang phục ảo (Virtual Try-on).",
+                p2_b2: "Đạt thành tích <strong>Top 28 dự án xuất sắc vào vòng Bán kết</strong> Cuộc thi Đổi mới sáng tạo Khởi nghiệp lần 5 “INNOGREENLIFE 2025–2026” tại ĐH Công nghiệp TP.HCM.",
+                p2_b3: "Chịu trách nhiệm phân tích bài toán, lập lộ trình MVP và thuyết trình gọi ý tưởng trước hội đồng giám khảo.",
+                p3_title: "Kzoro Studio – Nền tảng Web Tích hợp AI & Quản trị Nội dung",
+                p3_role: "Vai trò: Full-stack Developer (Personal Project)",
+                p3_b1: "Phát triển ứng dụng web full-stack với backend FastAPI, cơ sở dữ liệu SQLite và giao diện quản trị nội dung (CMS) kết hợp tích hợp Gemini API.",
+                p3_b2: "Triển khai thực tế trên Render và viết kiểm thử tự động (automated tests) cho các module xử lý logic cốt lõi.",
+                p4_title: "Kho Tiện Ích | Kzoro & Tiện ích Sinh viên IUH",
+                p4_role: "Vai trò: Lập trình viên độc lập (Personal Project)",
+                p4_b1: "Phát triển bộ công cụ web tiện ích cho sinh viên: tính điểm GPA, lập kế hoạch học tập, đồng hồ Pomodoro, tạo mã QR và tạo CV.",
+                p4_b2: "Xây dựng tiện ích mở rộng Chrome (Manifest V3) hỗ trợ trích xuất chương trình khung từ cổng thông tin sinh viên IUH để tính tín chỉ và học phí.",
+                lbl_source: "Mã nguồn",
+                lbl_cert: "Chứng nhận",
+                sec_act: "Hoạt động & Kinh nghiệm khác",
+                act1_title: "Lớp trưởng lớp DHKTPM20A & Hoạt động Đoàn – Hội",
+                act1_time: "2024 – Nay",
+                act1_sub: "Khoa Công nghệ Thông tin – Trường ĐH Công nghiệp TP.HCM",
+                act1_b1: "Điều phối thông tin học vụ, gắn kết sinh viên trong lớp và phối hợp tổ chức các hoạt động phong trào của Khoa/Trường.",
+                act1_b2: "Tham gia tình nguyện viên chiến dịch <strong>&ldquo;Tiếp Sức Đến Trường 2026&rdquo;</strong>, hỗ trợ tân sinh viên làm thủ tục nhập học và định hướng.",
+                act2_title: "Content Creator / KOC (TikTok Shop & Shopee)",
+                act2_time: "2025 – Nay",
+                act2_sub: "Sáng tạo nội dung số & Tiếp thị liên kết",
+                act2_b1: "Lên ý tưởng kịch bản, quay dựng video ngắn và xây dựng nội dung truyền thông sản phẩm, rèn luyện kỹ năng thuyết trình trước ống kính và nắm bắt xu hướng thị trường."
+            },
+            en: {
+                page_title: "Resume - Nguyen Duong Khang | Software Engineering Intern",
+                btn_print: "Print / Save PDF",
+                full_name: "Nguyen Duong Khang",
+                job_title: "Software Engineering Intern",
+                sec_contact: "Contact",
+                location: "Go Vap District, Ho Chi Minh City",
+                sec_certs: "Awards & Certifications",
+                cert_top28_title: "Top 28 Semifinalist – INNOGREENLIFE 2025–2026",
+                cert_top28_sub: "5th Innovation & Startup Competition – IUH",
+                cert_sparkup_title: "Consolation Prize – Spark Up Season 2",
+                cert_sparkup_sub: "Startup & Innovation Competition – IUH (2026)",
+                cert_sv5t_title: "Student of 5 Merits (2026)",
+                cert_sv5t_sub: "Student Association – IUH",
+                cert_tntt26_title: "Advanced Youth Award (2026)",
+                cert_tntt26_sub: "Youth Union – Industrial University of HCMC",
+                cert_tntt25_title: "Advanced Youth Award (2025)",
+                cert_tntt25_sub: "Youth Union – Industrial University of HCMC",
+                cert_b1_title: "English B1 VSTEP (5.5/10)",
+                cert_b1_sub: "University of Economics & Finance HCMC (05/2025)",
+                cap_top28: "Top 28 Semifinalist – 5th Innovation & Startup Competition 'INNOGREENLIFE 2025–2026' (Industrial University of HCMC, May 2026)",
+                cap_sparkup: "Consolation Prize – Spark Up Season 2 Startup & Innovation Competition, Faculty of Commerce & Tourism, IUH (2026)",
+                cap_sv5t: "University-level 'Student of 5 Merits' Title 2026 – Industrial University of Ho Chi Minh City",
+                cap_tntt26: "Advanced Youth Following Uncle Ho's Teachings 2026 – Industrial University of Ho Chi Minh City",
+                cap_tntt25: "Advanced Youth Following Uncle Ho's Teachings 2025 – Industrial University of Ho Chi Minh City",
+                cap_b1: "English Proficiency Certificate – Level 3 / B1 VSTEP (Overall 5.5/10), UEF HCMC (May 2025)",
+                sec_skills: "Technical & Soft Skills",
+                sk_lang: "Programming Languages",
+                sk_web: "Web & Frameworks",
+                sk_db: "Databases & Tools",
+                sk_foreign: "Languages",
+                sk_en: "English (B1 VSTEP)",
+                sk_jp: "Japanese (Targeting JLPT N3)",
+                sk_soft: "Soft Skills",
+                sk_lead: "Team Leadership",
+                sk_pres: "Presentation",
+                sk_comm: "Communication",
+                sk_adapt: "Fast Learner",
+                sec_obj: "Career Objective",
+                obj_p1: "Third-year <strong>Software Engineering</strong> undergraduate at Industrial University of Ho Chi Minh City (IUH) with a solid foundation in Java programming, full-stack web development, and database design. Seeking a <strong>Software Engineering Internship</strong> to contribute to real-world production systems, adopt industry best practices, and grow alongside experienced engineers.",
+                obj_p2: "Long-term career goal: advancing into a <strong>Bridge Software Engineer (BrSE)</strong> role combining strong technical expertise with Japanese language proficiency.",
+                sec_edu: "Education",
+                edu_school: "Industrial University of Ho Chi Minh City (IUH)",
+                edu_major: "B.Eng. in Information Technology – Software Engineering (Junior)",
+                edu_b1: "Serving as <strong>Class Monitor of DHKTPM20A</strong> since freshman year.",
+                edu_b2: "Awarded <strong>Student of 5 Merits (2026)</strong> and <strong>Advanced Youth Award</strong> for two consecutive years (2025, 2026).",
+                edu_b3: "Startup & Innovation achievements: <strong>Top 28 Semifinalist at INNOGREENLIFE 2025–2026</strong> (IUH) &amp; <strong>Consolation Prize at Spark Up Season 2</strong> (IUH).",
+                edu_b4: "Completed the <strong>FPT Talent Assessment</strong> online competency test by FPT Software.",
+                sec_proj: "Featured Projects",
+                p1_title: "TiTi-Pet – Pet Store & Spa Management System",
+                p1_role: "Role: Application Developer & UI Designer",
+                p1_b1: "Built a Java desktop application managing retail sales, pet spa bookings, staff shifts, barcode scanning, and automated receipt printing.",
+                p1_b2: "Designed interactive UI prototypes in Figma and modeled relational database schemas in SQL Server.",
+                p2_title: "GREENCOLOR AI – B2B SaaS AI Fashion-Tech Platform",
+                p2_role: "Role: Team Leader • Top 28 Semifinalist, INNOGREENLIFE 2025–2026 (IUH)",
+                p2_b1: "Led a cross-functional student team developing an AI-powered Personal Color Analysis and Virtual Try-on concept for fashion retail.",
+                p2_b2: "Recognized among the <strong>Top 28 Semifinalist projects</strong> at IUH's 5th Innovation & Startup Competition 'INNOGREENLIFE 2025–2026'.",
+                p2_b3: "Owned problem analysis, MVP commercialization roadmap, and pitch presentations to the judging panel.",
+                p3_title: "Kzoro Studio – AI-Powered Full-Stack Web & CMS Platform",
+                p3_role: "Role: Full-stack Developer (Personal Project)",
+                p3_b1: "Developed a full-stack web application featuring a FastAPI backend, SQLite database, custom CMS dashboard, and Gemini API integration.",
+                p3_b2: "Deployed to Render and implemented automated test suites covering core backend and logic modules.",
+                p4_title: "Kho Tien Ich | Kzoro & IUH Student Utilities",
+                p4_role: "Role: Solo Developer (Personal Project)",
+                p4_b1: "Developed a web utility suite for university students featuring a GPA calculator, study planner, Pomodoro timer, QR generator, and CV builder.",
+                p4_b2: "Created a Manifest V3 Chrome Extension that parses curriculum data from the IUH student portal to automate semester planning and tuition credit estimation.",
+                lbl_source: "Source Code",
+                lbl_cert: "Certificate",
+                sec_act: "Activities & Experience",
+                act1_title: "Class Monitor (DHKTPM20A) & Student Union Activities",
+                act1_time: "2024 – Present",
+                act1_sub: "Faculty of Information Technology – IUH",
+                act1_b1: "Coordinate academic communications, foster peer collaboration, and co-organize faculty and university student events.",
+                act1_b2: "Volunteered in the <strong>&ldquo;Tiep Suc Den Truong 2026&rdquo;</strong> campaign, guiding incoming freshmen through enrollment and campus orientation.",
+                act2_title: "Digital Content Creator / KOC (TikTok Shop & Shopee)",
+                act2_time: "2025 – Present",
+                act2_sub: "Short-Form Video Production & Affiliate Marketing",
+                act2_b1: "Scripted, filmed, and edited short-form product review videos, honing on-camera communication, storytelling, and market trend analysis."
+            }
+        };
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            const dict = translations[lang];
+            document.documentElement.lang = lang;
+            document.title = dict.page_title;
+
+            document.getElementById("btn-vi").classList.toggle("active", lang === "vi");
+            document.getElementById("btn-en").classList.toggle("active", lang === "en");
+
+            document.querySelectorAll("[data-i18n]").forEach(function(el) {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            document.querySelectorAll("[data-i18n-html]").forEach(function(el) {
+                const key = el.getAttribute("data-i18n-html");
+                if (dict[key]) el.innerHTML = dict[key];
+            });
         }
 
-        // Hàm đóng cửa sổ
+        function openCertModal(imageSrc, captionKey) {
+            const modal = document.getElementById("imageModal");
+            const modalImg = document.getElementById("imgDisplay");
+            const caption = document.getElementById("imgCaption");
+
+            modalImg.src = imageSrc;
+            caption.textContent = translations[currentLang][captionKey] || "";
+            modal.classList.add("open");
+            document.body.style.overflow = "hidden";
+        }
+
         function closeModal() {
-            var modal = document.getElementById("imageModal");
-            modal.style.display = "none";
+            const modal = document.getElementById("imageModal");
+            modal.classList.remove("open");
+            document.body.style.overflow = "";
         }
 
-        // Bấm ra ngoài vùng ảnh cũng tự đóng cho tiện
-        window.onclick = function(event) {
-            var modal = document.getElementById("imageModal");
-            if (event.target == modal) {
-                modal.style.display = "none";
+        function handleBackdropClick(event) {
+            if (event.target.id === "imageModal") {
+                closeModal();
             }
         }
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeModal();
+            }
+        });
     </script>
 </body>
 </html>
